@@ -1,0 +1,17 @@
+.conda/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+data/
+models/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.onnx
+wandb/
+runs/
+outputs/
+.DS_Store
+.vscode/

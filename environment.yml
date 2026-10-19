@@ -1,0 +1,15 @@
+name: nn-playground
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch
+      - torchvision
+      - numpy
+      - pandas
+      - matplotlib
+      - scikit-learn
+      - jupyter
+      - ipykernel

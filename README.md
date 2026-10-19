@@ -8,10 +8,6 @@ A project for learning and experimenting with Neural Networks and Deep Learning 
 - Python 3.11
 - NumPy
 
-## Setup
-
-Create the environment:
-
 ## Project Structure
 
 ```text

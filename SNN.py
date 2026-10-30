@@ -50,3 +50,5 @@ class Adaline(Neuron):
 
     def predict(self, X):
         return np.where(super().predict(X) >= self.threshold, 1, 0)
+
+

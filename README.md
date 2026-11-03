@@ -6,17 +6,27 @@ A project for learning and experimenting with Neural Networks and Deep Learning 
 
 - `Optional` Conda [pip]
 - Python 3.11
-- NumPy
 
 ## Project Structure
 
 ```text
 NN-Playground/
-├── data/
-├── notebooks/
-├── src/
-│   └── main.py
-├── .gitignore
-├── environment.yml
+├── data
+│   └── penguins.csv
+├── Doc
+│   ├── Deliverable
+│   │   └── Task1.rar
+│   ├── results.md
+│   ├── task1-Report.docx
+│   └── task1-Report.pdf
+├── src
+│   ├── NN.py
+│   ├── SNN.py
+│   ├── T1_GUI.py
+│   ├── T1_train.py
+│   ├── T2_GUI.py
+│   └── T2_train.py
+├── test
+│  └── test.ipynb
 └── README.md
 ```

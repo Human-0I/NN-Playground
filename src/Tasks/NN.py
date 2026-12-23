@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class Node:
     def __init__(self, n_in, lr=0.5, bias=1, seed=None):
         self.lr = lr
@@ -14,26 +15,34 @@ class Node:
 
     def backward(self, grad):
         delta = grad * self.derivative(self.a)
-        back = delta * self.w[1:] if self.bias else delta*self.w
+        back = delta * self.w[1:] if self.bias else delta * self.w
         self.w -= self.lr * delta * self.x
         return back
 
 
 class Sigmoid(Node):
-    def activation(self, v): return 1 / (1 + np.exp(-v))
-    def derivative(self, a): return a * (1 - a)
+    def activation(self, v):
+        return 1 / (1 + np.exp(-v))
+
+    def derivative(self, a):
+        return a * (1 - a)
 
 
 class Tanh(Node):
-    def activation(self, v): return np.tanh(v)
-    def derivative(self, a): return 1 - a ** 2
+    def activation(self, v):
+        return np.tanh(v)
+
+    def derivative(self, a):
+        return 1 - a**2
 
 
 class Layer:
     def __init__(self, n_in, n_out, node=Sigmoid, lr=0.5, bias=True, seed=None):
         rng = np.random.default_rng(seed)
-        self.nodes = [node(n_in, lr, bias, seed=int(rng.integers(0, 2**31))) for _ in range(n_out)]
-        
+        self.nodes = [
+            node(n_in, lr, bias, seed=int(rng.integers(0, 2**31))) for _ in range(n_out)
+        ]
+
     def forward(self, x):
         return np.array([n.forward(x) for n in self.nodes])
 
@@ -56,7 +65,7 @@ class Network:
             return [int(o[0] >= 0.5) for o in outs]
         return [int(np.argmax(o)) for o in outs]
 
-    def fit(self, X, y, epochs=10000, mse_threshold=0, print_every=0, seed=None):
+    def fit(self, X, y, epochs=1000, mse_threshold=0, print_every=0, seed=None):
         X, y = np.asarray(X, dtype=float), np.asarray(y, dtype=float)
         rng = np.random.default_rng(seed)
         self.mse_history = []
@@ -72,7 +81,9 @@ class Network:
 
             if print_every and epoch % print_every == 0:
                 acc = np.mean(np.array(self.predict(X)) == y.argmax(axis=1))
-                print(f"Epoch {epoch}/{epochs} - Err: {mse:.6f} - Acc: {acc * 100:.2f}%")
+                print(
+                    f"Epoch {epoch}/{epochs} - Err: {mse:.6f} - Acc: {acc * 100:.2f}%"
+                )
 
             if mse <= mse_threshold:
                 break

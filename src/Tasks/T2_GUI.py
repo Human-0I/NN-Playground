@@ -28,23 +28,16 @@ layers_str = st.sidebar.text_input(
 )
 
 try:
-    hidden_nodes = [
-        int(x.strip()) for x in layers_str.split(",") if x.strip()
-    ]
+    hidden_nodes = [int(x.strip()) for x in layers_str.split(",") if x.strip()]
 except ValueError:
     hidden_nodes = []
 
 nodes_ok = bool(hidden_nodes) and all(n > 0 for n in hidden_nodes)
 
 if nodes_ok:
-    st.sidebar.caption(
-        f"Detected {len(hidden_nodes)}"
-    )
+    st.sidebar.caption(f"Detected {len(hidden_nodes)}")
 else:
-    st.sidebar.error(
-        "provide positive integer "
-        "for neurons"
-    )
+    st.sidebar.error("provide positive integer " "for neurons")
 
 lr = st.sidebar.number_input(
     "Learning rate",
@@ -54,11 +47,9 @@ lr = st.sidebar.number_input(
     step=0.001,
     format="%.4f",
 )
-epochs = st.sidebar.slider("Epochs", 1, 500, 300)
+epochs = st.sidebar.slider("Epochs", 1, 700, 300)
 use_bias = st.sidebar.checkbox("Use bias", value=True)
-seed = st.sidebar.number_input(
-    "Random seed", 0, None, 42, key="mlp_seed"
-)
+seed = st.sidebar.number_input("Random seed", 0, None, 42, key="mlp_seed")
 
 if st.sidebar.button("Train", type="primary"):
     if not nodes_ok:
@@ -98,13 +89,11 @@ if st.sidebar.button("Train", type="primary"):
 
 
 if "mlp_result" in st.session_state:
-    act, hidden_nodes_saved, model, train_acc, test_acc, cm = (
-        st.session_state["mlp_result"]
-    )
+    act, hidden_nodes_saved, model, train_acc, test_acc, cm = st.session_state[
+        "mlp_result"
+    ]
 
-    st.header(
-        f"Results: {act} with {len(hidden_nodes_saved)} hidden layers"
-    )
+    st.header(f"Results: {act} with {len(hidden_nodes_saved)} hidden layers")
 
     c1, c2 = st.columns(2)
     c1.metric("Train Accuracy", f"{train_acc:.2%}")
@@ -126,9 +115,7 @@ if "mlp_result" in st.session_state:
 
     with right:
         st.subheader("Confusion Matrix (Test)")
-        st.dataframe(
-            pd.DataFrame(cm, index=SPECIES, columns=SPECIES)
-        )
+        st.dataframe(pd.DataFrame(cm, index=SPECIES, columns=SPECIES))
 
 if "mlp_model" in st.session_state:
     st.divider()
@@ -151,9 +138,9 @@ if "mlp_model" in st.session_state:
 
     if st.button("Predict species"):
         x = np.array(sample, dtype=float)
-        x_scaled = (
-            x - st.session_state["mlp_means"].to_numpy()
-        ) / st.session_state["mlp_stds"].to_numpy()
+        x_scaled = (x - st.session_state["mlp_means"].to_numpy()) / st.session_state[
+            "mlp_stds"
+        ].to_numpy()
 
         out = st.session_state["mlp_model"].forward(x_scaled)
         pred = int(np.argmax(out))
@@ -161,8 +148,5 @@ if "mlp_model" in st.session_state:
         st.success(f"Predicted species: **{SPECIES[pred]}**")
         st.caption(
             "Raw output activations: "
-            + ", ".join(
-                f"{SPECIES[i]}={v:.3f}"
-                for i, v in enumerate(out)
-            )
+            + ", ".join(f"{SPECIES[i]}={v:.3f}" for i, v in enumerate(out))
         )

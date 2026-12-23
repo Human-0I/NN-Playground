@@ -6,7 +6,13 @@ import pandas as pd
 
 from SNN import Perceptron, Adaline
 
-FEATURES = ["CulmenLength", "CulmenDepth", "FlipperLength", "OriginLocation", "BodyMass"]
+FEATURES = [
+    "CulmenLength",
+    "CulmenDepth",
+    "FlipperLength",
+    "OriginLocation",
+    "BodyMass",
+]
 SPECIES = ["Adelie", "Chinstrap", "Gentoo"]
 
 
@@ -40,8 +46,19 @@ class TrainingResult:
     confusion_matrix: pd.DataFrame
 
 
-def train_model(df, features, class_a, class_b, model_name, lr=0.01,
-                epochs=50, use_bias=True, seed=42, mse_threshold=0.0):
+def train_model(
+    df,
+    features,
+    class_a,
+    class_b,
+    model_name,
+    lr=0.01,
+    epochs=50,
+    use_bias=True,
+    seed=42,
+    mse_threshold=0.0,
+):
+
     train, test = split(df)
 
     medians = train[FEATURES].median()
@@ -76,6 +93,13 @@ def train_model(df, features, class_a, class_b, model_name, lr=0.01,
         pd.Series(pred, name="Predicted").map({0: class_a, 1: class_b}),
     )
     return TrainingResult(
-        model, x_train, y_train, x_test, y_test,
-        float(train_acc), float(test_acc), float(final_mse), cm,
+        model,
+        x_train,
+        y_train,
+        x_test,
+        y_test,
+        float(train_acc),
+        float(test_acc),
+        float(final_mse),
+        cm,
     )
